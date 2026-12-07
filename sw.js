@@ -1,5 +1,5 @@
 // Cache hors-ligne : le contenu reste chiffré dans le cache.
-const CACHE = 'orm-b469fd32ca46';
+const CACHE = 'orm-d2ed77f2ca1d';
 const FICHIERS = ['./', './index.html', './manifest.json', './icon.svg'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FICHIERS)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
